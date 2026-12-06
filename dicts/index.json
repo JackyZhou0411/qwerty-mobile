@@ -1,0 +1,26 @@
+[
+ {
+  "id": "junior-basic",
+  "name": "國中基礎",
+  "desc": "最常用的入門單字",
+  "count": 1418
+ },
+ {
+  "id": "junior-core",
+  "name": "國中核心",
+  "desc": "國中階段完整核心字",
+  "count": 2135
+ },
+ {
+  "id": "senior-3500",
+  "name": "高中 3500",
+  "desc": "高中程度常用字",
+  "count": 3856
+ },
+ {
+  "id": "toeic",
+  "name": "多益",
+  "desc": "職場與多益常見字",
+  "count": 1645
+ }
+]

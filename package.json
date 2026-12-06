@@ -1,0 +1,13 @@
+{
+  "name": "qwerty-mobile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dicts": "node tools/build-dicts.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "opencc-js": "^1.4.2"
+  }
+}

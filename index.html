@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#181e2e">
+<title>打字背單字</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- 首頁 -->
+  <section id="view-home" class="view" hidden>
+    <header class="top">
+      <h1>打字背單字</h1>
+      <span class="streak" id="home-streak"></span>
+    </header>
+
+    <div class="card">
+      <div class="label">目前詞庫</div>
+      <div class="dict-name" id="home-dict"></div>
+      <div class="bar" id="home-bar"><i class="b-mastered"></i><i class="b-learning"></i></div>
+      <div class="legend">
+        <span><b class="dot d-mastered"></b>已熟練 <strong id="n-mastered">0</strong></span>
+        <span><b class="dot d-learning"></b>學習中 <strong id="n-learning">0</strong></span>
+        <span><b class="dot d-new"></b>新字 <strong id="n-new">0</strong></span>
+      </div>
+    </div>
+
+    <div class="card today">
+      <div class="label">今天</div>
+      <div class="today-grid">
+        <div><strong id="t-due">0</strong><span>待複習</span></div>
+        <div><strong id="t-new">0</strong><span>待學新字</span></div>
+        <div><strong id="t-done">0</strong><span>已完成</span></div>
+      </div>
+    </div>
+
+    <button class="btn primary big" id="btn-start"></button>
+    <button class="btn ghost" id="btn-more" hidden></button>
+  </section>
+
+  <!-- 練習 -->
+  <section id="view-practice" class="view" hidden>
+    <header class="ptop">
+      <button class="icon-btn" id="btn-quit" aria-label="結束練習">✕</button>
+      <div class="pbar"><i id="p-fill"></i></div>
+      <span class="pcount" id="p-count"></span>
+    </header>
+    <div class="stage" id="stage">
+      <span class="tag" id="p-tag"></span>
+      <div class="word" id="p-word"></div>
+      <div class="phone" id="p-phone"></div>
+      <div class="trans" id="p-trans"></div>
+      <button class="btn ghost small" id="btn-hint">看答案</button>
+      <div class="tip" id="p-tip">點這裡叫出鍵盤</div>
+      <input id="typer" type="text" inputmode="text" enterkeyhint="done"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             aria-label="輸入單字">
+    </div>
+  </section>
+
+  <!-- 結算 -->
+  <section id="view-done" class="view" hidden>
+    <div class="done-box">
+      <h2>這一輪完成了</h2>
+      <div class="today-grid">
+        <div><strong id="d-words">0</strong><span>單字</span></div>
+        <div><strong id="d-acc">0%</strong><span>一次打對</span></div>
+        <div><strong id="d-time">0</strong><span>分鐘</span></div>
+      </div>
+      <p class="muted" id="d-note"></p>
+      <button class="btn primary big" id="btn-done-home">回首頁</button>
+    </div>
+  </section>
+
+  <!-- 統計 -->
+  <section id="view-stats" class="view" hidden>
+    <header class="top"><h1>學習進度</h1></header>
+    <div class="card">
+      <div class="today-grid">
+        <div><strong id="s-streak">0</strong><span>連續天數</span></div>
+        <div><strong id="s-total">0</strong><span>累計練習</span></div>
+        <div><strong id="s-acc">–</strong><span>一次打對</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">最近 14 天練習字數</div>
+      <div class="chart" id="s-chart"></div>
+    </div>
+    <div class="card">
+      <div class="label">常錯字（目前詞庫）</div>
+      <ul class="weak" id="s-weak"></ul>
+      <button class="btn ghost" id="btn-drill" hidden>練習常錯字</button>
+    </div>
+  </section>
+
+  <!-- 設定 -->
+  <section id="view-settings" class="view" hidden>
+    <header class="top"><h1>設定</h1></header>
+    <div class="card">
+      <label class="row">詞庫
+        <select id="set-dict"></select>
+      </label>
+      <label class="row">每天新字數
+        <select id="set-new">
+          <option>5</option><option>10</option><option>15</option><option>20</option><option>30</option>
+        </select>
+      </label>
+    </div>
+    <div class="card">
+      <div class="label">進度備份</div>
+      <p class="muted">進度只存在這支手機裡。換手機或清除瀏覽器資料前，請先匯出。</p>
+      <button class="btn ghost" id="btn-export">匯出進度</button>
+      <button class="btn ghost" id="btn-import">匯入進度</button>
+      <input type="file" id="file-import" accept="application/json,.json" hidden>
+    </div>
+    <div class="card" id="install-card" hidden>
+      <div class="label">安裝</div>
+      <button class="btn primary" id="btn-install">安裝到主畫面</button>
+    </div>
+    <p class="muted credit">詞庫來自開源專案 Qwerty Learner（GPL-3.0），已轉為繁體中文。</p>
+  </section>
+
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-view="home" class="on">首頁</button>
+  <button data-view="stats">進度</button>
+  <button data-view="settings">設定</button>
+</nav>
+
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
